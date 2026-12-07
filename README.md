@@ -97,6 +97,19 @@ npm run dev
 7. In Supabase → Authentication → Providers → Email, enable email/password sign-in and decide whether email confirmation is required.
 8. Open the Vercel URL and sign in with the existing admin account.
 
+## Predefined operator username login
+
+The login page accepts the operator usernames `op1` and `op2`, as well as the existing admin email. Before these operator accounts can sign in, provision them once using the included setup script:
+
+1. Run `npm install` in the project folder if dependencies are not installed.
+2. Run `node scripts/create-operators.cjs`.
+3. Enter the Supabase project URL, the Supabase secret/service-role key, and the chosen temporary password when prompted. Input is masked. The secret key is used only by this local setup script; never add it to `.env.local`, browser code, GitHub, or Vercel environment variables.
+4. The script creates or updates the two Auth users (`op1@rvg-annotation.local` and `op2@rvg-annotation.local`) and ensures their profile records exist.
+5. Sign in at `/login` using `op1` or `op2` and the password entered during setup. Approve each account in the Admin dashboard before annotation.
+6. Delete the setup script after use if no longer needed.
+
+Both accounts may use the same temporary password if the study team requires it, but this is less secure than unique passwords. Change it before real annotation and keep the two accounts with separate Auth user IDs; never share an operator login between people. The existing admin email login remains unchanged.
+
 ## Importing the image dataset
 
 Admin → Import paired RVG dataset → choose the ZIP.
