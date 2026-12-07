@@ -131,6 +131,6 @@ The admin browser uploads each image to the private bucket and creates a row in 
 ## Current limitations
 
 - Registration is available to anyone who has the link; admin approval gates access. If you need invitation-only registration, add an invite code or allowlist before opening registration publicly.
-- No password-reset screen is included yet. Supabase Auth can support reset emails; a reset page should be added before onboarding a large operator group.
+- Password recovery is supported through `/forgot-password` and `/reset-password`. Configure the deployed `/reset-password` URL in Supabase Authentication → URL Configuration → Redirect URLs. Email delivery still depends on Supabase SMTP and rate limits; configure custom SMTP before onboarding a large operator group.
 - ZIP import runs in the admin's browser. Very large datasets may need a resumable/server-side import workflow.
 - The dashboard's progress counts reflect saved draft/submitted records. The app does not yet include a study-specific rubric editor or audit log.
